@@ -7,5 +7,13 @@ import (
 	"lookana/api/internal/models"
 )
 
-func CreateNewService() (db gorm.DB, service models.ServiceData) {
-}
+func CreateNewService() (db gorm.DB, name string, dns string) error {
+	newService := models.ServiceData{
+		ServiceName: name,
+		ServiceDns: dns,
+	}
+
+	query := db.Create(&newService)
+
+	return query.Error
+}	

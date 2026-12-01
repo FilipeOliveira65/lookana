@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/FilipeOliveira65/lookana/internal/monitor"
+	"github.com/FilipeOliveira65/lookana/internal/database"
 )
 
 type NewService struct {
@@ -22,8 +23,9 @@ func CreateService(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid JSON.", http.StatusBadRequest)
 	}
 
-	fmt.Println(newService
-	)
+	fmt.Println(newService)
+
+	serviceToDb := database.CreateNewService(newService)
 	fmt.Println("Reached here")
 }
 

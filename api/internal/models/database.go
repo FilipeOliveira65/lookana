@@ -12,5 +12,5 @@ type ServiceData struct {
 	ServiceDns string 
 	ConsultFrenquencyInMin *uint
 	LastTimeOffline *time.Time
-	LastDnsCheck time.Time
+	LastCheckedAt *time.Time
 }
