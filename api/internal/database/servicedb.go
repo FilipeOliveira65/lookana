@@ -1,19 +1,18 @@
 package database 
 
 import (
-	"gorm.io/driver/postgres"
     "gorm.io/gorm" 
 
-	"lookana/api/internal/models"
+	"github.com/FilipeOliveira65/lookana/internal/models"
 )
 
-func CreateNewService() (db gorm.DB, name string, dns string) error {
-	newService := models.ServiceData{
-		ServiceName: name,
-		ServiceDns: dns,
+func CreateNewService (db *gorm.DB, newService models.NewService) error {
+	newServiceData := models.ServiceData{
+		ServiceName: newService.ServiceName,
+		ServiceDns: newService.ServiceDns,
 	}
 
-	query := db.Create(&newService)
+	query := db.Create(&newServiceData)
 
 	return query.Error
 }	

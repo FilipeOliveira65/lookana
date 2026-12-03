@@ -3,7 +3,7 @@ package models
 import (
 	"time"
 
-    "gorm.io/gorm" 
+	"gorm.io/gorm"
 )
 
 type ServiceData struct {
@@ -13,4 +13,9 @@ type ServiceData struct {
 	ConsultFrenquencyInMin *uint
 	LastTimeOffline *time.Time
 	LastCheckedAt *time.Time
+}
+
+type NewService struct {
+	ServiceName string `json:"service-name"`
+	ServiceDns  string `json:"service-dns"`
 }

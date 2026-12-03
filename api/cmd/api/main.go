@@ -2,6 +2,7 @@ package main
 
 import (
 	"github.com/FilipeOliveira65/lookana/internal/handlers"
+	"github.com/FilipeOliveira65/lookana/internal/database"
 	"github.com/rs/cors"
 
 	// "github.com/rs/cors"
