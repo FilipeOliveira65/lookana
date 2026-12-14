@@ -1,8 +1,8 @@
 package main
 
 import (
-	"github.com/FilipeOliveira65/lookana/internal/handlers"
 	"github.com/FilipeOliveira65/lookana/internal/database"
+	"github.com/FilipeOliveira65/lookana/internal/handlers"
 	"github.com/rs/cors"
 
 	// "github.com/rs/cors"
@@ -18,9 +18,10 @@ func main() {
 		log.Fatal("Error while trying to connect to the database.")
 	}
 
-	mux.HandleFunc("/create-service", func(w http.ResponseWriter, r *http.Request){
+	mux.HandleFunc("/create-service", func(w http.ResponseWriter, r *http.Request) {
 		handlers.CreateService(db, w, r)
 	})
+	mux.HandleFunc("/get-services")
 	mux.HandleFunc("/check-service", handlers.PingService)
 
 	c := cors.New(cors.Options{

@@ -3,12 +3,12 @@ package handlers
 import (
 	"encoding/json"
 	"fmt"
-	"net/http"
 	"log"
+	"net/http"
 
 	"github.com/FilipeOliveira65/lookana/internal/database"
-	"github.com/FilipeOliveira65/lookana/internal/monitor"
 	"github.com/FilipeOliveira65/lookana/internal/models"
+	"github.com/FilipeOliveira65/lookana/internal/monitor"
 	"gorm.io/gorm"
 	// "github.com/FilipeOliveira65/lookana/internal/database"
 	// "github.com/FilipeOliveira65/lookana/internal"
@@ -33,6 +33,8 @@ func CreateService(db *gorm.DB, w http.ResponseWriter, r *http.Request) {
 
 	fmt.Println("Reached here")
 }
+
+func GetServicesList()
 
 func PingService(w http.ResponseWriter, r *http.Request) {
 	dnsList := []string{
