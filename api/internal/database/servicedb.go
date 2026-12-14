@@ -6,10 +6,10 @@ import (
 	"github.com/FilipeOliveira65/lookana/internal/models"
 )
 
-func CreateNewService (db *gorm.DB, newService models.NewService) error {
-	newServiceData := models.ServiceData{
-		ServiceName: newService.ServiceName,
-		ServiceDns: newService.ServiceDns,
+func CreateNewService (db *gorm.DB, newService models.Services) error {
+	newServiceData := models.Services{
+		Name: newService.Name,
+		Dns: newService.Dns,
 	}
 
 	query := db.Create(&newServiceData)

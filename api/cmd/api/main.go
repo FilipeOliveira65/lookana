@@ -13,8 +13,14 @@ import (
 
 func main() {
 	mux := http.NewServeMux()
+	db, err := database.Connect()
+	if err != nil {
+		log.Fatal("Error while trying to connect to the database.")
+	}
 
-	mux.HandleFunc("/create-service", handlers.CreateService)
+	mux.HandleFunc("/create-service", func(w http.ResponseWriter, r *http.Request){
+		handlers.CreateService(db, w, r)
+	})
 	mux.HandleFunc("/check-service", handlers.PingService)
 
 	c := cors.New(cors.Options{

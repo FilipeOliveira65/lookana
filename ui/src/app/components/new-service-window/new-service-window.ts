@@ -36,8 +36,8 @@ export class NewServiceWindow {
     var serviceDnsValue = this.serviceForm.value!.serviceDns!;
 
     var newServiceJson = {
-      "service-name": serviceNameValue,
-      "service-dns": serviceDnsValue,
+      "name": serviceNameValue,
+      "dns": serviceDnsValue,
     }
 
     this.apiService.newServiceDataToTheApi(newServiceJson)

@@ -1,4 +1,4 @@
 export interface NewServiceInterface {
-    "service-name": string;
-    "service-dns": string;
+    "name": string;
+    "dns": string;
 }

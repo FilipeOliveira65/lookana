@@ -6,16 +6,23 @@ import (
 	"gorm.io/gorm"
 )
 
-type ServiceData struct {
-	gorm.Model 
-	ServiceName string 
-	ServiceDns string 
+type Services struct {
+	gorm.Model
+	Name                   string
+	Dns                    string
 	ConsultFrenquencyInMin *uint
-	LastTimeOffline *time.Time
-	LastCheckedAt *time.Time
+	LastTimeOffline        *time.Time
+	LastCheckedAt          *time.Time
+}
+
+type ServiceReturn struct {
+	Name            string     `json:"name"`
+	Dns             string     `json:"dns"`
+	LastTimeOffline *time.Time `json:"last_time_offline"`
+	LastCheckedAt   *time.Time `json:"Last_checked_at"`
 }
 
 type NewService struct {
-	ServiceName string `json:"service-name"`
-	ServiceDns  string `json:"service-dns"`
+	Name string `json:"name"`
+	Dns  string `json:"dns"`
 }
