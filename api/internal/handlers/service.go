@@ -34,7 +34,27 @@ func CreateService(db *gorm.DB, w http.ResponseWriter, r *http.Request) {
 	fmt.Println("Reached here")
 }
 
-func GetServicesList()
+func GetServicesList(db *gorm.DB, w http.ResponseWriter, r *http.Request) {
+	var servicesList []models.ServiceReturn
+
+	fmt.Println("GetServicesList reached")
+
+	result, err := database.GetAllServices(db)
+
+	fmt.Println("Result from the database reached")
+
+	if err != nil {
+		fmt.Println("Error while trying get services into the database")
+	}
+
+	servicesList = result
+
+	w.Header().Set("Content-Type", "application/json")
+
+	err = json.NewEncoder(w).Encode(servicesList)
+
+	fmt.Println("result")
+}
 
 func PingService(w http.ResponseWriter, r *http.Request) {
 	dnsList := []string{
