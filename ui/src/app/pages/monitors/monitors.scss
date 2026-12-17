@@ -6,7 +6,7 @@ app-new-service-window {
 }
 
 .monitoring-area {
-    height: 100vh;
+    min-height: 50vh;
 
     padding: 10px;
 
@@ -14,6 +14,7 @@ app-new-service-window {
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
 
     .app-monitor-block {
         min-height: 80px;

@@ -10,6 +10,7 @@ type Services struct {
 	gorm.Model
 	Name                   string
 	Dns                    string
+	Status                 string
 	ConsultFrenquencyInMin *uint
 	LastTimeOffline        *time.Time
 	LastCheckedAt          *time.Time

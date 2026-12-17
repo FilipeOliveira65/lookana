@@ -10,12 +10,33 @@ import (
 	"github.com/FilipeOliveira65/lookana/internal/models"
 	"github.com/FilipeOliveira65/lookana/internal/monitor"
 	"gorm.io/gorm"
-	// "github.com/FilipeOliveira65/lookana/internal/database"
-	// "github.com/FilipeOliveira65/lookana/internal"
 )
+
+func PingService(dnsToConsult []string) map[string]string {
+	dnsCurrentStatus := make(map[string]string)
+
+	var counter int = 0
+
+	for counter < len(dnsToConsult) {
+		var dnsToAnalyse = dnsToConsult[counter]
+
+		fmt.Println(dnsToAnalyse)
+
+		var dnsConsultResult = monitor.PingMonitor(dnsToAnalyse)
+
+		dnsCurrentStatus[dnsConsultResult.ServiceName] = dnsConsultResult.ServiceStatus
+
+		fmt.Println(dnsCurrentStatus)
+
+		counter += 1
+	}
+
+	return dnsCurrentStatus
+}
 
 func CreateService(db *gorm.DB, w http.ResponseWriter, r *http.Request) {
 	var newService models.Services
+	var receivedDns string
 
 	err := json.NewDecoder(r.Body).Decode(&newService)
 
@@ -23,15 +44,17 @@ func CreateService(db *gorm.DB, w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Invalid JSON.", http.StatusBadRequest)
 	}
 
-	fmt.Println(newService)
+	receivedDns = newService.Dns
+
+	serviceCurrentStatus := PingService([]string{receivedDns})
+
+	newService.Status = serviceCurrentStatus[newService.Dns]
 
 	err = database.CreateNewService(db, newService)
 
 	if err != nil {
 		log.Fatal("Error while trying to register the service into database.")
 	}
-
-	fmt.Println("Reached here")
 }
 
 func GetServicesList(db *gorm.DB, w http.ResponseWriter, r *http.Request) {
@@ -54,22 +77,4 @@ func GetServicesList(db *gorm.DB, w http.ResponseWriter, r *http.Request) {
 	err = json.NewEncoder(w).Encode(servicesList)
 
 	fmt.Println("result")
-}
-
-func PingService(w http.ResponseWriter, r *http.Request) {
-	dnsList := []string{
-		"google.com", "facebook.com", "spaces.live.com",
-	}
-
-	var counter int = 0
-
-	for counter < len(dnsList) {
-		var dnsToAnalyse = dnsList[counter]
-
-		var dnsConsultResult = monitor.PingMonitor(dnsToAnalyse)
-
-		fmt.Printf("Service name: %s\nService status: %s\n------------\n", dnsConsultResult.ServiceName, dnsConsultResult.ServiceStatus)
-
-		counter += 1
-	}
 }

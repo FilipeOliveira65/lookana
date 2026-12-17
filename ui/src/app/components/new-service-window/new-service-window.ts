@@ -43,7 +43,7 @@ export class NewServiceWindow {
     this.apiService.newServiceDataToTheApi(newServiceJson)
       .subscribe({
         next: (response) => {
-          console.log('Service created. ', response)
+          window.location.reload()
         },
         error: (error) => {
           console.log("Wasn't possible to connect with the api", error)

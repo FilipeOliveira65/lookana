@@ -10,6 +10,7 @@ import (
 
 func PingMonitor(websiteDns string) models.PingResult {
 	dnsToConsult := websiteDns
+	pingReturn := make(map[string]any)
 
 	var cmd *exec.Cmd
 
@@ -19,16 +20,17 @@ func PingMonitor(websiteDns string) models.PingResult {
 	if err != nil {
 		var pingOutput = string(pingResult)
 
-		if !strings.Contains(pingOutput, "No address associated with hostname") {
-			fmt.Println("Got an error here", err.Error())
-		}
-	}
+		fmt.Println("Wasn't possible register consult the service result due to: ", pingOutput)
 
-	pingReturn := make(map[string]any)
+		// if !strings.Contains(pingOutput, "No address associated with hostname") {
+		// 	fmt.Println("Got an error here", err.Error())
+		// }
+	}
 
 	pingReturn["service-name"] = websiteDns
 
-	if strings.Contains(string(pingResult), "No address associated with hostname") {
+	if strings.Contains(string(pingResult), "No address associated with hostname") ||
+		strings.Contains(string(pingResult), "Temporary failure in name resolution") {
 		return models.PingResult{
 			ServiceName:   websiteDns,
 			ServiceStatus: "offline",

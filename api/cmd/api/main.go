@@ -24,7 +24,7 @@ func main() {
 	mux.HandleFunc("/get-services", func(w http.ResponseWriter, r *http.Request) {
 		handlers.GetServicesList(db, w, r)
 	})
-	mux.HandleFunc("/check-service", handlers.PingService)
+	// mux.HandleFunc("/check-service", handlers.PingService)
 
 	c := cors.New(cors.Options{
 		AllowedOrigins: []string{
